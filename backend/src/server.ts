@@ -45,7 +45,7 @@ app.use("/api/tasks", taskRoutes);
 app.use("/api/planner", plannerRoutes);
 app.use("/api/integrations", integrationRoutes);
 
-app.listen(PORT, "127.0.0.1", () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(
     `LifeSync AI server running on port ${PORT}`
   );
