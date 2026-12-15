@@ -1,0 +1,20 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #0b1120;
+  color: #f1f5f9;
+}
+
+button,
+textarea,
+input {
+  font-family: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}

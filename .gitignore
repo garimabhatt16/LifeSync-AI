@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+*.log
+gmail-credentials.json
+gmail-token.json
+backend/storage/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
