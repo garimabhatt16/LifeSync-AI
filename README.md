@@ -221,6 +221,37 @@ The evaluation suite verifies:
 
 Failed assertions return a non-zero exit code, supporting automated testing workflows.
 
+## Key Technical Decisions and Trade-offs
+
+- **Vercel AI SDK:** Selected for multi-step tool calling, streaming responses, cancellation, and execution limits.
+- **MCP:** Selected instead of tightly coupled backend functions to provide a standardized interface between the AI agent and application tools.
+- **Single-Agent Architecture:** A single orchestrating agent was selected because the current workflow does not require independent agents. This reduces complexity, latency, and unnecessary model calls.
+- **SQLite:** Selected for lightweight local persistence instead of introducing a separate database service.
+- **Human-in-the-Loop:** Task proposals require explicit user approval to prevent unintended actions.
+- **Privacy Enforcement:** Source permissions are enforced at the backend rather than relying solely on model instructions.
+
+## AI-Assisted Development
+
+I used ChatGPT as a development assistant for architecture planning, code generation, debugging, and testing.
+
+One important correction involved the live Gmail integration. The initial implementation retrieved real Gmail messages but failed to register task proposals because source validation only recognized demonstration message IDs.
+
+I modified the validation workflow to recognize authorized Gmail message references while preserving source-level privacy restrictions. I then tested the integration using a real labeled email.
+
+Another improvement involved converting console-based MCP tests into automated assertion-based evaluations. All eight checks passed during local testing.
+
+## Deployment and Known Limitations
+
+- Frontend: https://life-sync-ai-zeta.vercel.app/
+- Backend: https://lifesync-ai-backend-867m.onrender.com
+- The public deployment uses demonstration conversations to protect personal information.
+- Live Gmail integration is available in the local development environment.
+- Render's free instance may introduce cold-start delays.
+- Cloud SQLite data may reset after redeployment or instance replacement.
+- The current public prototype does not provide individual user isolation.
+- WhatsApp, Instagram, and calendar integrations currently use demonstration data.
+- Advanced multi-agent orchestration and model routing are future enhancements.
+
 ## Author
 
 **Garima Bhatt**
