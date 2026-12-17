@@ -198,6 +198,29 @@ Frontend runs at http://localhost:5173.
 - Production deployment
 - Enhanced task prioritization
 
+## Automated MCP Evaluations
+
+LifeSync AI includes an automated MCP evaluation suite using Node.js assertions to validate tool discovery, authorized data retrieval, privacy restrictions, scheduling tool responses, and unauthorized action prevention.
+
+### Run Evaluations
+
+```bash
+cd backend
+npm test
+```
+
+**Evaluation Results: 8/8 checks passed.**
+
+The evaluation suite verifies:
+- MCP tool discovery
+- Authorized source and message retrieval
+- Existing task and calendar retrieval
+- Scheduling conflict tool availability
+- Prevention of blocked conversation retrieval
+- Prevention of unauthorized action execution
+
+Failed assertions return a non-zero exit code, supporting automated testing workflows.
+
 ## Author
 
 **Garima Bhatt**
